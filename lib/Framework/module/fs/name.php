@@ -88,7 +88,7 @@ function ju_module_file_name($m, string $name, string $ext = '', $onE = true):st
  * @used-by ju_caller_module()
  */
 function ju_module_name_by_path(string $f):string {/** @var string $r */
-	$f = ju_path_relative($f);
+	$f = ju_trim_text_left(ju_path_relative($f), 'var/view_preprocessed/pub/static/');
 	$f2 = ju_trim_text_left($f, ['app/code/', 'vendor/']);
 	$err = "Unable to detect the module for the file: `$f`"; /** @var string $err */
 	ju_assert_ne($f, $f2, $err);
